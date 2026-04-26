@@ -10,20 +10,23 @@ import com.example.my_framework.ObjectGame;
 import com.example.my_framework.utilits.UtilRandomFW;
 
 public class Protector extends ObjectGame {
-    private AnimationGame mAnimProtector;
+    private AnimationGame mAnimProtector; //Анимация подарка (щита)
 
     public Protector(int maxScreenX, int maxScreenY, int minScreenY) {
-        this.maxScreenX = maxScreenX;
-        this.maxScreenY = maxScreenY - ResourceGame.sSpriteProtector.get(0).getHeight();
-        this.minScreenY = minScreenY;
-        this.minScreenX = 0;
-        x = maxScreenX;
-        y = UtilRandomFW.getGap(minScreenY, maxScreenY);
-        radius = ResourceGame.sSpriteProtector.get(0).getWidth() / 2;
-        hitBox = new Rect(x,y,
+        this.maxScreenX = maxScreenX; //Сохраняем ширину экрана
+        this.maxScreenY = maxScreenY - ResourceGame.sSpriteProtector.get(0).getHeight(); //Корректируем высоту
+        this.minScreenY = minScreenY; //Сохраняем нижнюю границу
+        this.minScreenX = 0; //Левая граница экрана
+        x = maxScreenX; //Начальная позиция - справа за экраном
+        y = UtilRandomFW.getGap(minScreenY, maxScreenY); //Случайная высота появления
+        radius = ResourceGame.sSpriteProtector.get(0).getWidth() / 2; //Радиус для столкновений
+
+        //Создаем хитбокс для столкновений
+        hitBox = new Rect(x, y,
                 ResourceGame.sSpriteProtector.get(0).getWidth(),
                 ResourceGame.sSpriteProtector.get(0).getHeight());
 
+        //Создаем анимацию подарка (4 кадра)
         mAnimProtector = new AnimationGame(GameManager.SPEED_ANIMATION,
                 ResourceGame.sSpriteProtector.get(0),
                 ResourceGame.sSpriteProtector.get(1),
@@ -32,19 +35,22 @@ public class Protector extends ObjectGame {
     }
 
     public void update(double speedPlayer){
-        x -= speed;
-        x -= speedPlayer;
-        if(x<minScreenX){
-            y = UtilRandomFW.getGap(minScreenY, maxScreenY);
-        }
-        mAnimProtector.runAnimation();
+        x -= speed; //Движение влево с собственной скоростью
+        x -= speedPlayer; //Движение влево со скоростью игрока
 
-        hitBox = new Rect(x,y,
+        if(x < minScreenX){ //Если подарок ушел за левый край
+            y = UtilRandomFW.getGap(minScreenY, maxScreenY); //Новая случайная высота
+        }
+
+        mAnimProtector.runAnimation(); //Обновляем анимацию
+
+        //Обновляем хитбокс
+        hitBox = new Rect(x, y,
                 ResourceGame.sSpriteEnemy.get(0).getWidth(),
                 ResourceGame.sSpriteEnemy.get(0).getHeight());
     }
 
     public void drawing(GraphicsGame graphicsFW){
-        mAnimProtector.drawingAnimation(graphicsFW,x,y);
+        mAnimProtector.drawingAnimation(graphicsFW, x, y); //Рисуем анимацию подарка
     }
 }

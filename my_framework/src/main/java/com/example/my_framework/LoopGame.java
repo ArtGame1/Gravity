@@ -10,92 +10,102 @@ import java.util.Date;
 
 public class LoopGame extends SurfaceView implements Runnable{
 
-    private final float FPS = 60;
-    private final float SECOND = 1000000000;
-    private final float UPDATE_TIME = SECOND / FPS;
+    //Константы для управления FPS
+    private final float FPS = 60; //Целевое количество кадров в секунду
+    private final float SECOND = 1000000000; //Количество наносекунд в секунде
+    private final float UPDATE_TIME = SECOND / FPS; //Время на один кадр (наносекунды)
 
-    private boolean running = false;
+    private boolean running = false; //Флаг работы игрового цикла
 
-    Thread gameThread = null;
-    CoreGame coreFW;
-    Bitmap frameBuffer;
-    SurfaceHolder surfaceHolder;
-    Canvas canvas;
-    Rect rect;
+    Thread gameThread = null; //Поток игрового цикла
+    CoreGame coreFW; //Ссылка на основной движок
+    Bitmap frameBuffer; //Буфер кадра для рисования
+    SurfaceHolder surfaceHolder; //Холдер поверхности для рисования
+    Canvas canvas; //Холст для рисования
+    Rect rect; //Прямоугольник для отображения буфера
+
+    //Переменные для отладки FPS
+    float updates = 0; //Счетчик обновлений
+    float drawing = 0; //Счетчик отрисовок
+    long timer = 0; //Таймер для отсчета секунды
 
     public LoopGame(CoreGame coreFW, Bitmap frameBuffer){
         super(coreFW);
-        this.frameBuffer = frameBuffer;
-        this.coreFW = coreFW;
-        this.surfaceHolder = getHolder();
-        rect=new Rect();
-        canvas=new Canvas();
+        this.frameBuffer = frameBuffer; //Сохраняем буфер кадра
+        this.coreFW = coreFW; //Сохраняем ссылку на движок
+        this.surfaceHolder = getHolder(); //Получаем холдер поверхности
+        rect = new Rect(); //Создаем прямоугольник
+        canvas = new Canvas(); //Создаем холст
     }
-
-    //TEMP
-    float updates = 0;
-    float drawing = 0;
-    long timer = 0;
-
 
     @Override
     public void run() {
-
-        float lastTime = System.nanoTime();
-        float delta = 0;
-        timer=System.currentTimeMillis();
+        float lastTime = System.nanoTime(); //Время последнего кадра
+        float delta = 0; //Накопленное время
+        timer = System.currentTimeMillis(); //Засекаем время для отладки
 
         while (running){
-            float nowTime = System.nanoTime();
-            float elapsedTime = nowTime-lastTime;
+            float nowTime = System.nanoTime(); //Текущее время
+            float elapsedTime = nowTime - lastTime; //Прошедшее время с последнего кадра
             lastTime = nowTime;
-            delta += elapsedTime/UPDATE_TIME;
-            if(delta>1){
-                updateGame();
-                drawingGame();
-                delta--;
+            delta += elapsedTime / UPDATE_TIME; //Добавляем к накопленному времени
+
+            //Если накопили достаточно времени для обновления
+            if(delta > 1){
+                updateGame(); //Обновляем игровую логику
+                drawingGame(); //Отрисовываем кадр
+                delta--; //Уменьшаем накопленное время
             }
-            if(System.currentTimeMillis()-timer>1000){
+
+            //Отладочная информация (раз в секунду выводим FPS)
+            if(System.currentTimeMillis() - timer > 1000){
                 Date date = new Date();
-                System.out.println("UPDATES = "+updates + " DRAWING " + drawing+ " "+ date.toString());
-                updates=0;
-                drawing=0;
-                timer+=1000;
+                //System.out.println("UPDATES = " + updates + " DRAWING " + drawing + " " + date.toString());
+                updates = 0; //Сбрасываем счетчик обновлений
+                drawing = 0; //Сбрасываем счетчик отрисовок
+                timer += 1000; //Сдвигаем таймер на следующую секунду
             }
         }
     }
 
+    //Обновление игровой логики
     private void updateGame() {
-        updates++;
-        coreFW.getCurrentScene().update();
+        updates++; //Увеличиваем счетчик обновлений
+        coreFW.getCurrentScene().update(); //Обновляем текущую сцену
     }
 
+    // Отрисовка кадра
     private void drawingGame() {
-        drawing++;
+        drawing++; //Увеличиваем счетчик отрисовок
+
+        //Проверяем, доступна ли поверхность для рисования
         if(surfaceHolder.getSurface().isValid()){
-            canvas = surfaceHolder.lockCanvas();
-            canvas.getClipBounds(rect);
-            canvas.drawBitmap(frameBuffer, null, rect, null);
-            coreFW.getCurrentScene().drawing();
-            surfaceHolder.unlockCanvasAndPost(canvas);
+            canvas = surfaceHolder.lockCanvas(); //Блокируем холст для рисования
+            canvas.getClipBounds(rect); //Получаем границы области рисования
+            canvas.drawBitmap(frameBuffer, null, rect, null); //Рисуем буфер на экране
+            coreFW.getCurrentScene().drawing(); //Рисуем содержимое текущей сцены
+            surfaceHolder.unlockCanvasAndPost(canvas); //Отправляем холст на экран
         }
     }
 
+    //Запуск игрового цикла
     public void startGame() {
         if(running){
-            return;
+            return; //Если уже запущен, ничего не делаем
         }
-        running=true;
-        gameThread = new Thread(this);
-        gameThread.start();
+        running = true; //Устанавливаем флаг работы
+        gameThread = new Thread(this); // Создаем новый поток
+        gameThread.start(); //Запускаем поток
     }
 
+    //Остановка игрового цикла
     public void stopGame() {
         if(!running){
-            return;
+            return; //Если уже остановлен, ничего не делаем
         }
-        running = false;
+        running = false; //Сбрасываем флаг работы
 
+        //Ожидаем завершения потока
         try {
             gameThread.join();
         } catch (InterruptedException e) {

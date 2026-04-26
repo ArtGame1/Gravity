@@ -1,18 +1,25 @@
 package com.example.my_framework;
 
 import android.graphics.Rect;
+
 public abstract class ObjectGame {
-    protected int maxScreenX;
-    protected int maxScreenY;
-    protected int minScreenX;
-    protected int minScreenY;
-    protected int x;
-    protected int y;
-    protected double speed;
 
-    protected Rect hitBox;
-    protected double radius;
+    // Границы экрана для игрового объекта
+    protected int maxScreenX; // Максимальная координата X (правая граница)
+    protected int maxScreenY; // Максимальная координата Y (верхняя граница)
+    protected int minScreenX; // Минимальная координата X (левая граница)
+    protected int minScreenY; // Минимальная координата Y (нижняя граница)
 
+    // Позиция объекта на экране
+    protected int x; // Координата X
+    protected int y; // Координата Y
+
+    protected double speed; // Скорость движения объекта
+
+    protected Rect hitBox; // Прямоугольник для определения столкновений
+    protected double radius; // Радиус для кругового определения столкновений
+
+    // Геттеры и сеттеры для всех полей
     public int getMinScreenY() {
         return minScreenY;
     }
