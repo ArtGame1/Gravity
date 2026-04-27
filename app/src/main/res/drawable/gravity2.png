@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <defs>
+        <!-- Круглая маска -->
+        <clipPath id="circleClip">
+            <circle cx="256" cy="256" r="240"/>
+        </clipPath>
+
+        <!-- Градиент для космического фона -->
+        <radialGradient id="spaceGradient" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#0a0a2a"/>
+            <stop offset="60%" stop-color="#050518"/>
+            <stop offset="100%" stop-color="#000000"/>
+        </radialGradient>
+
+        <!-- Градиент для корпуса корабля -->
+        <linearGradient id="shipGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00ff88"/>
+            <stop offset="100%" stop-color="#00cc66"/>
+        </linearGradient>
+
+        <!-- Градиент для щита -->
+        <radialGradient id="shieldGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(0,255,136,0.5)"/>
+            <stop offset="100%" stop-color="rgba(0,255,136,0)"/>
+        </radialGradient>
+
+        <!-- Градиент для ядра -->
+        <radialGradient id="coreGradient1" cx="30%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ff6644"/>
+            <stop offset="50%" stop-color="#ff3333"/>
+            <stop offset="100%" stop-color="#991100"/>
+        </radialGradient>
+
+        <radialGradient id="coreGradient2" cx="30%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ff8844"/>
+            <stop offset="50%" stop-color="#ff4444"/>
+            <stop offset="100%" stop-color="#aa2200"/>
+        </radialGradient>
+
+        <!-- Тень -->
+        <filter id="shadow">
+            <feDropShadow dx="3" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.6)"/>
+        </filter>
+
+        <!-- Мощное свечение -->
+        <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- Мега свечение для текста -->
+        <filter id="textGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="6" result="blur1"/>
+            <feGaussianBlur stdDeviation="3" result="blur2"/>
+            <feMerge>
+                <feMergeNode in="blur1"/>
+                <feMergeNode in="blur2"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- Круглая подложка -->
+    <circle cx="256" cy="256" r="245" fill="#000000"/>
+
+    <!-- Группа с обрезкой по кругу -->
+    <g clip-path="url(#circleClip)">
+
+        <!-- Фон -->
+        <rect width="512" height="512" fill="url(#spaceGradient)"/>
+
+        <!-- Звёзды -->
+        <circle cx="60" cy="70" r="4" fill="#ffffff" opacity="0.9"/>
+        <circle cx="400" cy="50" r="3.5" fill="#ffffff" opacity="0.8"/>
+        <circle cx="450" cy="130" r="3.5" fill="#ffffff" opacity="0.7"/>
+        <circle cx="50" cy="380" r="4" fill="#ffffff" opacity="0.8"/>
+        <circle cx="400" cy="440" r="3.5" fill="#ffffff" opacity="0.7"/>
+        <circle cx="130" cy="30" r="3.5" fill="#ffffff" opacity="0.6"/>
+        <circle cx="440" cy="280" r="3.5" fill="#ffffff" opacity="0.7"/>
+        <circle cx="80" cy="240" r="3.5" fill="#ffffff" opacity="0.6"/>
+        <circle cx="280" cy="40" r="4" fill="#ffffff" opacity="0.8"/>
+        <circle cx="220" cy="450" r="3.5" fill="#ffffff" opacity="0.7"/>
+        <circle cx="350" cy="380" r="3.5" fill="#ffffff" opacity="0.6"/>
+        <circle cx="150" cy="420" r="3.5" fill="#ffffff" opacity="0.7"/>
+        <circle cx="300" cy="460" r="3" fill="#ffffff" opacity="0.7"/>
+        <circle cx="100" cy="300" r="3" fill="#ffffff" opacity="0.6"/>
+        <circle cx="450" cy="350" r="3" fill="#ffffff" opacity="0.7"/>
+        <circle cx="70" cy="180" r="3" fill="#ffffff" opacity="0.6"/>
+        <circle cx="420" cy="200" r="3" fill="#ffffff" opacity="0.7"/>
+        <circle cx="180" cy="460" r="3" fill="#ffffff" opacity="0.6"/>
+
+        <!-- Яркая звезда -->
+        <g transform="translate(90, 100)">
+            <line x1="-14" y1="0" x2="14" y2="0" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>
+            <line x1="0" y1="-14" x2="0" y2="14" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>
+            <circle cx="0" cy="0" r="4" fill="#ffffff"/>
+        </g>
+
+        <g transform="translate(430, 180)">
+            <line x1="-12" y1="0" x2="12" y2="0" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+            <line x1="0" y1="-12" x2="0" y2="12" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+            <circle cx="0" cy="0" r="3.5" fill="#ffffff"/>
+        </g>
+
+        <!-- Планета -->
+        <circle cx="370" cy="390" r="50" fill="#1a1a4a" opacity="0.7"/>
+        <circle cx="370" cy="390" r="50" fill="none" stroke="#2a2a6a" stroke-width="2.5" opacity="0.5"/>
+        <ellipse cx="370" cy="390" rx="70" ry="16" fill="none" stroke="#2a2a6a" stroke-width="2.5" opacity="0.4" transform="rotate(-20 370 390)"/>
+
+        <!-- Ядро 1 -->
+        <g transform="translate(95, 410)" filter="url(#shadow)">
+            <circle cx="0" cy="0" r="36" fill="url(#coreGradient1)"/>
+            <path d="M-12,-16 L-6,-9 L-14,-2" fill="none" stroke="#661100" stroke-width="3" opacity="0.7"/>
+            <path d="M8,14 L16,6 L10,-3" fill="none" stroke="#661100" stroke-width="3" opacity="0.7"/>
+            <path d="M-7,13 L4,18" fill="none" stroke="#661100" stroke-width="2" opacity="0.5"/>
+            <circle cx="-9" cy="-9" r="7" fill="#ffffff" opacity="0.4"/>
+        </g>
+
+        <!-- Ядро 2 -->
+        <g transform="translate(410, 325)" filter="url(#shadow)">
+            <circle cx="0" cy="0" r="32" fill="url(#coreGradient2)"/>
+            <path d="M-8,-10 L-5,-7 L-10,1" fill="none" stroke="#661100" stroke-width="2.5" opacity="0.6"/>
+            <path d="M6,9 L13,4 L8,-4" fill="none" stroke="#661100" stroke-width="2.5" opacity="0.6"/>
+            <circle cx="-7" cy="-7" r="6" fill="#ffffff" opacity="0.35"/>
+        </g>
+
+        <!-- Ядро 3 -->
+        <g transform="translate(280, 310)" filter="url(#shadow)">
+            <circle cx="0" cy="0" r="22" fill="url(#coreGradient1)"/>
+            <circle cx="-6" cy="-6" r="5" fill="#ffffff" opacity="0.35"/>
+        </g>
+
+        <!-- Линии траекторий -->
+        <path d="M50,430 Q90,425 95,410" fill="none" stroke="#ff3366" stroke-width="3" opacity="0.5" stroke-dasharray="7,7"/>
+        <path d="M355,380 Q385,375 410,325" fill="none" stroke="#ff3366" stroke-width="3" opacity="0.5" stroke-dasharray="6,6"/>
+
+        <!-- ===== КОРАБЛЬ МАКСИМАЛЬНЫЙ ===== -->
+        <g transform="translate(256, 200) rotate(30)" filter="url(#shadow)">
+
+            <!-- Щит -->
+            <ellipse cx="0" cy="0" rx="85" ry="75" fill="url(#shieldGradient)"/>
+            <ellipse cx="0" cy="0" rx="72" ry="65" fill="none" stroke="#00ff88" stroke-width="2.5" opacity="0.8"/>
+
+            <!-- След двигателя -->
+            <path d="M-50,0 L-90,-14 L-70,0 L-90,14 Z" fill="#00ff88" opacity="0.9" filter="url(#strongGlow)"/>
+            <path d="M-55,0 L-100,-8 L-80,0 L-100,8 Z" fill="#00cc66" opacity="0.8"/>
+            <path d="M-60,0 L-110,-4 L-90,0 L-110,4 Z" fill="#009944" opacity="0.6"/>
+
+            <!-- Правое крыло -->
+            <path d="M-18,-22 L48,-54 L34,-22 Z" fill="url(#shipGradient)" stroke="#00cc66" stroke-width="3"/>
+            <path d="M30,-28 L44,-45 L34,-28 Z" fill="#00dd77" opacity="0.5"/>
+
+            <!-- Левое крыло -->
+            <path d="M-18,22 L48,54 L34,22 Z" fill="url(#shipGradient)" stroke="#00cc66" stroke-width="3"/>
+            <path d="M30,28 L44,45 L34,28 Z" fill="#00dd77" opacity="0.5"/>
+
+            <!-- Корпус -->
+            <path d="M-40,-14 L0,-32 L40,-14 L32,14 L0,32 L-32,14 Z" fill="url(#shipGradient)" stroke="#009944" stroke-width="3"/>
+
+            <!-- Нос -->
+            <path d="M40,-14 L62,0 L40,14 Z" fill="#00ffaa" stroke="#00cc66" stroke-width="3"/>
+            <path d="M48,-6 L58,0 L48,6 Z" fill="#ffffff" opacity="0.6"/>
+
+            <!-- Кабина -->
+            <ellipse cx="9" cy="0" rx="14" ry="16" fill="#0a0a2a" stroke="#00ff88" stroke-width="3"/>
+            <ellipse cx="6" cy="-3" rx="6" ry="7" fill="#00ff88" opacity="0.9" filter="url(#strongGlow)"/>
+
+            <!-- Линии -->
+            <line x1="-22" y1="-8" x2="22" y2="-8" stroke="#009944" stroke-width="2.5" opacity="0.8"/>
+            <line x1="-20" y1="8" x2="20" y2="8" stroke="#009944" stroke-width="2.5" opacity="0.8"/>
+
+            <!-- Огни -->
+            <circle cx="-28" cy="-9" r="3.5" fill="#ff3366" filter="url(#strongGlow)"/>
+            <circle cx="-28" cy="9" r="3.5" fill="#ff3366" filter="url(#strongGlow)"/>
+            <circle cx="40" cy="-40" r="4" fill="#00ff88" filter="url(#strongGlow)"/>
+            <circle cx="40" cy="40" r="4" fill="#00ff88" filter="url(#strongGlow)"/>
+        </g>
+
+        <!-- Эффект скорости -->
+        <g opacity="0.6">
+            <line x1="160" y1="160" x2="215" y2="190" stroke="#00ff88" stroke-width="3"/>
+            <line x1="140" y1="230" x2="195" y2="240" stroke="#00ff88" stroke-width="2.5"/>
+            <line x1="370" y1="150" x2="315" y2="180" stroke="#00ff88" stroke-width="2.5"/>
+            <line x1="155" y1="270" x2="205" y2="275" stroke="#00ff88" stroke-width="2"/>
+        </g>
+
+    </g>
+
+    <!-- ===== ТЕКСТ "GRAVITY" МАКСИМАЛЬНЫЙ РАЗМЕР ===== -->
+    <text x="256" y="474" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold"
+        text-anchor="middle" fill="#00ff88" letter-spacing="7" filter="url(#textGlow)">
+        GRAVITY
+    </text>
+
+    <!-- Внешняя обводка круга -->
+    <circle cx="256" cy="256" r="240" fill="none" stroke="#00ff88" stroke-width="4" opacity="0.7"/>
+    <circle cx="256" cy="256" r="236" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.5"/>
+</svg>
